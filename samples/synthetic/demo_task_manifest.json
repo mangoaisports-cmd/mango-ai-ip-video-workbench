@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "schema_version": 1,
+  "task_id": "synthetic-demo-task",
+  "state": "STYLE_SELECTION_REQUIRED",
+  "source": {
+    "kind": "synthetic_text",
+    "authorized": true
+  },
+  "publish": {
+    "enabled": false,
+    "requires_per_platform_confirmation": true
+  }
+}

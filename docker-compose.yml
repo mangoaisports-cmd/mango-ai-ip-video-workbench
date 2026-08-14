@@ -1,0 +1,11 @@
+services:
+  workbench:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      MANGO_DATA_ROOT: /data
+      MANGO_CONFIG_ROOT: /data/config
+      MANGO_ENABLE_PUBLISH: "false"
+    volumes:
+      - ./data:/data

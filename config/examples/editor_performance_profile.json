@@ -1,0 +1,40 @@
+{
+  "version": "public-default-v1",
+  "source": "built-in public defaults",
+  "metrics": {
+    "two_second_bounce_rate": null,
+    "five_second_completion_rate": null,
+    "average_watch_seconds": null,
+    "latest_cover_ctr": null,
+    "average_item_ctr": null
+  },
+  "defaults": {
+    "hook_window_seconds": 2.0,
+    "primary_duration": {
+      "min": 15,
+      "target": 20,
+      "max": 25
+    },
+    "alternate_duration": {
+      "min": 45,
+      "target": 52,
+      "max": 60
+    }
+  },
+  "positive_signals": [
+    "真实结果",
+    "可核对",
+    "具体步骤",
+    "工作流"
+  ],
+  "negative_signals": [
+    "空泛观点",
+    "夸张承诺",
+    "泛化新闻"
+  ],
+  "publication_negative_patterns": [
+    "保证爆款",
+    "一键躺赢",
+    "立刻翻倍"
+  ]
+}

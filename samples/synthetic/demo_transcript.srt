@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,000
+Synthetic demo: start with a verifiable claim.
+
+2
+00:00:02,000 --> 00:00:05,000
+Review the script, facts, and source permissions.
+
+3
+00:00:05,000 --> 00:00:08,000
+Choose a local style before final rendering.

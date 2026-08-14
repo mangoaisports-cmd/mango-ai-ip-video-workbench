@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mango AI IP Video Workbench</title>
+    <link rel="stylesheet" href="/static/styles.css?v=1.6.1-data-driven-next-2" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">MANGO AI · DIGITAL IP PRODUCTION LOOP</p>
+          <h1>一键改爆款，数字人按新文案重新口播</h1>
+          <p class="sub">粘贴对标，自动完成结构学习、原创改写、克隆音色数字人口播、语音核验、HyperFrames剪辑、封面和发布包。</p>
+        </div>
+        <span class="status-pill">数字人主链 v1.6.1 · HyperFrames + 爆款封面V2</span>
+      </header>
+
+      <section class="workspace-grid">
+        <aside class="panel rail">
+          <div class="panel-title compact"><span>流</span><div><h2>工作流</h2><p>策划→生产→发布→数据</p></div></div>
+          <nav class="steps primary-step simplified-steps">
+            <button class="step active" data-view="overview"><i>1</i><span>一键改爆款<small>对标拆解 + 原创改写</small></span></button>
+            <button class="step" data-view="production"><i>2</i><span>高级制作台<small>数字人主版 + 本地素材工具</small></span></button>
+            <button class="step" data-view="bgm"><i>3</i><span>智能 BGM<small>授权匹配 + 人声压低</small></span></button>
+            <button class="step" data-view="publish"><i>4</i><span>热点文案与发布<small>自动填写 + 分平台</small></span></button>
+            <button class="step" data-view="metrics"><i>5</i><span>数据复盘<small>生成下一条方向</small></span></button>
+            <button class="step" data-view="ip-memory"><i>忆</i><span>IP记忆<small>资料治理与冻结快照</small></span></button>
+          </nav>
+          <div class="github-skill"><b>当前边界</b><p>对标只用于结构分析；成片必须由本人授权 Avatar 和克隆音色按新稿重录。缺一项就停止，完成三道人工确认后才可发布。</p></div>
+        </aside>
+
+        <div class="main-column">
+          <section class="view" data-panel="overview">
+            <article class="panel viral-avatar-panel">
+              <div class="viral-avatar-hero">
+                <div class="avatar-orbit" aria-hidden="true"><i></i><b>芒</b><span>AI</span></div>
+                <div class="viral-avatar-copy">
+                  <p class="kicker">AUTONOMOUS AI TWIN</p>
+                  <h2>本地创作者爆款分身</h2>
+                  <p id="viral-avatar-role">选题总监 + 爆款编剧 + 口播导演 + 剪辑监制 + 发布助理</p>
+                  <div class="avatar-promise"><i>零填写</i><i>原创改爆款</i><i>克隆音色</i><i>数字人主版</i><i>HyperFrames 包装</i></div>
+                </div>
+                <span id="viral-avatar-readiness" class="avatar-ready-badge">正在检查工作流…</span>
+              </div>
+              <div class="avatar-agent-grid">
+                <section><i>01</i><b>选题分身</b><small>读取最近爆款对标</small></section>
+                <section><i>02</i><b>编剧分身</b><small>生成并评分候选文案</small></section>
+                <section><i>03</i><b>数字人导演</b><small>按冻结新稿重新口播</small></section>
+                <section><i>04</i><b>剪辑分身</b><small>字幕、包装、封面一次完成</small></section>
+                <section><i>05</i><b>发布分身</b><small>准备全网差异化发布包</small></section>
+              </div>
+              <div class="digital-twin-strip">
+                <section class="primary-output"><span>唯一主输出</span><b>克隆音色数字人 HyperFrames 主版</b><small>新文案 + 新语音 + 高密度包装</small></section>
+                <section><span>数字人形象</span><b id="digital-human-name">本人数字人分身</b><small id="digital-human-appearance">正在检查 Avatar…</small></section>
+                <section><span>克隆音色</span><b id="digital-human-voice">正在检查 Voice ID…</b><small>只朗读冻结后的新文案</small></section>
+                <section><span>渲染服务</span><b id="digital-human-provider">正在检查…</b><small id="digital-human-provider-note">未就绪就停止，不回退旧视频</small></section>
+              </div>
+              <button id="viral-avatar-run" type="button" class="viral-avatar-action">一键生成数字人新口播</button>
+              <p id="viral-avatar-boundary" class="avatar-boundary">优化爆款结构和停留概率，不虚构流量结果；生成后停在审核页，不会擅自发布。</p>
+            </article>
+
+            <article id="media-engine-router" class="panel engine-panel">
+              <div class="engine-heading">
+                <div><p class="kicker">CODEX ORCHESTRATION LAYER</p><h2>口播总控与生成引擎</h2><p>Codex 负责拆解、文案、审查、路由和包装；外部引擎只负责经授权的数字人或辅助镜头。</p></div>
+                <span id="engine-overall-state" class="score-badge">正在检查</span>
+              </div>
+              <div class="engine-flow">
+                <section class="engine-core"><i>01</i><b>Codex 口播总控</b><small>逐字稿 · 2.5秒拆解 · 爆款改写 · 真实状态</small></section>
+                <em>→</em>
+                <section><i>02</i><b>数字人引擎</b><small>HeyGen 云端 / HeyGem 本地节点</small></section>
+                <em>→</em>
+                <section><i>03</i><b>GPT 静态关键帧</b><small>GPT Image 2 · 9:16 · 文案语义匹配</small></section>
+                <em>→</em>
+                <section><i>04</i><b>动态视觉引擎</b><small>即梦 / Grok 图生视频 · 轻推镜兜底</small></section>
+                <em>→</em>
+                <section><i>05</i><b>HyperFrames 高级包装</b><small>动态语义场景 · 光影 · 字幕 · 网感封面</small></section>
+              </div>
+              <form id="engine-settings-form" class="engine-settings-form">
+                <div class="engine-setting-grid">
+                  <label>数字人引擎
+                    <select name="digital_human_provider"><option value="heygen">HeyGen 云端</option><option value="heygem">HeyGem 本地节点</option></select>
+                  </label>
+                  <label>静态关键帧引擎
+                    <select name="static_visual_provider"><option value="gpt_image">GPT Image 2</option><option value="none">不生成AI关键帧</option></select>
+                  </label>
+                  <label>动态视觉引擎
+                    <select name="visual_provider"><option value="dreamina">即梦 Seedance</option><option value="grok">Grok Imagine</option><option value="none">不调用外部视觉</option></select>
+                  </label>
+                  <label>每条最多关键帧 / 动态镜头
+                    <select name="max_visual_clips"><option value="1">1 个</option><option value="2" selected>2 个</option><option value="3">3 个</option></select>
+                  </label>
+                  <div class="engine-toggles"><label><input type="checkbox" name="digital_human_enabled" checked disabled />数字人主版（必选）</label><label><input type="checkbox" name="static_visual_enabled" checked />生成 GPT 关键帧</label><label><input type="checkbox" name="visual_assets_enabled" checked />生成动态辅助镜头</label></div>
+                </div>
+                <div class="engine-provider-grid">
+                  <section data-engine-card="heygen"><div><b>HeyGen</b><span id="heygen-state">待检查</span></div><label>本人 Avatar ID<input name="heygen_avatar_id" placeholder="在本机保存，不上传到项目文案" /></label><label>本人授权 Voice ID<input name="heygen_voice_id" placeholder="必填：用于新文案克隆音色口播" /></label><label>API Key<input id="heygen-api-key" type="password" autocomplete="off" placeholder="仅写入 HeyGen 本机凭据" /></label><button id="connect-heygen" type="button" class="secondary">连接并验证 HeyGen</button></section>
+                  <section data-engine-card="gpt_image" class="featured-engine"><div><b>GPT Image 2</b><span id="gpt-image-state">待检查</span></div><p>根据本条文案生成电影级 9:16 静态关键帧，再作为即梦/Grok 图生视频首帧。</p><label>画面质量<select name="openai_quality"><option value="low">快速草图</option><option value="medium" selected>平衡</option><option value="high">精细</option></select></label><label>OpenAI API Key<input id="openai-api-key" type="password" autocomplete="off" placeholder="仅写入本机权限文件" /></label><button id="connect-openai" type="button" class="secondary">连接并验证 GPT Image 2</button></section>
+                  <section data-engine-card="dreamina"><div><b>即梦 Seedance</b><span id="dreamina-state">待检查</span></div><p>优先把 GPT 关键帧转为 4–6 秒图生视频；没有关键帧时自动退回文生视频。</p><button id="login-dreamina" type="button" class="secondary">启动即梦授权</button><div id="dreamina-login-box" class="engine-login-box hidden"></div></section>
+                  <section data-engine-card="grok"><div><b>Grok Imagine</b><span id="grok-state">待检查</span></div><p>优先把 GPT 关键帧转为电影感动态 B-roll，输出统一标注 AI VISUAL。</p><label>xAI API Key<input id="grok-api-key" type="password" autocomplete="off" placeholder="仅写入本机权限文件" /></label><button id="connect-grok" type="button" class="secondary">连接 Grok</button></section>
+                  <section data-engine-card="heygem"><div><b>HeyGem 本地</b><span id="heygem-state">待检查</span></div><p>保留为可切换的本地适配器；当前 Mac 需另接兼容 GPU 渲染节点。</p></section>
+                </div>
+                <button type="submit" class="engine-save">保存总控路由</button>
+              </form>
+              <p class="engine-boundary">Avatar、Voice ID 或 HeyGen 凭据缺失会直接阻止一键任务；辅助视觉引擎可以跳过，但不会伪装成已生成。</p>
+            </article>
+
+            <article class="panel one-click-panel">
+              <div class="one-click-heading">
+                <div><p class="kicker">ONE CLICK VIRAL REWRITE</p><h2>一键改爆款</h2><p>粘贴对标分享文本，自动提取逐字稿、每2.5秒拆画面，只学结构不复制原稿。</p></div>
+                <span class="score-badge">1 个输入</span>
+              </div>
+              <form id="one-click-form">
+                <label>对标爆款视频分享文本
+                  <textarea required name="text" rows="4" placeholder="粘贴抖音/TikTok完整分享文本或链接"></textarea>
+                </label>
+                <section class="one-click-ip-scope" aria-labelledby="one-click-ip-scope-title">
+                  <div><b id="one-click-ip-scope-title">IP资料范围</b><small id="one-click-ip-scope">请先在 IP记忆 选择当前 IP 与内容线</small></div>
+                  <div class="two"><label>IP ID<input id="one-click-ip-id" name="ip_id" required readonly /></label><label>内容线 ID<input id="one-click-lane-id" name="content_lane_id" required readonly /></label></div>
+                  <button type="button" class="secondary compact" data-go="ip-memory">管理 IP记忆</button>
+                </section>
+                <fieldset class="one-click-mode-switch" aria-label="HeyGen 生成模式">
+                  <label><input type="radio" name="digital_human_mode" value="heygen_api_auto" /><span><b>HeyGen API 全自动</b><small>API 生成、下载、核验与 HyperFrames 自动衔接</small></span></label>
+                  <label><input type="radio" name="digital_human_mode" value="heygen_web_manual" checked /><span><b>HeyGen 网页半自动</b><small>网页订阅额度生成，下载后导回工作台</small></span></label>
+                </fieldset>
+                <div class="auto-ready-grid">
+                  <div><span>账号定位</span><b>自动读取</b><small id="auto-account-name">待确认内容定位</small></div>
+                  <div><span>数字人身份</span><b id="auto-source-mode">API 强制预检</b><small id="auto-source-name">正在检查 Avatar 与 Voice ID…</small></div>
+                  <div><span>标题与新文案</span><b>本机AI生成</b><small>选题、原创改写、冻结稿和合规审查</small></div>
+                  <div><span>成片方式</span><b>数字人 + HyperFrames</b><small>先确认风格，再做克隆音色、字幕、封面与BGM</small></div>
+                </div>
+                <button type="submit" class="one-click-action">按这条对标生成数字人新口播</button>
+              </form>
+              <div id="one-click-progress" class="one-click-progress hidden" aria-live="polite">
+                <div class="one-click-progress-head"><div class="workflow-live"><i id="one-click-spinner" class="workflow-spinner"></i><b id="one-click-status">任务准备中</b></div><span id="one-click-percent">0%</span></div>
+                <div class="import-progress-track"><i id="one-click-progress-bar"></i></div>
+                <div class="one-click-stages">
+                  <span data-one-stage="import">临时读取</span><span data-one-stage="transcribe_benchmark">完整逐字稿</span><span data-one-stage="analyze_benchmark">深度拆解</span><span data-one-stage="copy">原创改写</span><span data-one-stage="audit">冻结新稿</span><span data-one-stage="CONTENT_REVIEW_REQUIRED">内容确认</span><span data-one-stage="STYLE_SELECTION_REQUIRED">选择风格</span><span data-one-stage="digital_human">数字人重录</span><span data-one-stage="heygen_web_manual" class="hidden">网页生成</span><span data-one-stage="verify_speech">语音核验</span><span data-one-stage="hyperframes_plan">制作规划</span><span data-one-stage="hyperframes_render">HyperFrames</span><span data-one-stage="hyperframes_qa">成片QA</span><span data-one-stage="complete">完成</span>
+                </div>
+                <p id="one-click-stage-detail" class="one-click-stage-detail">点击后将在这里显示每一步真实进度。</p>
+                <section id="one-click-recovery" class="one-click-recovery hidden" aria-live="polite" aria-atomic="true" aria-label="故障恢复状态">
+                  <div class="one-click-recovery-head"><b>恢复诊断</b><span id="recovery-state" aria-label="恢复状态"></span></div>
+                  <dl class="one-click-recovery-grid">
+                    <div><dt>根因</dt><dd id="recovery-root-cause"></dd></div>
+                    <div><dt>匹配方案</dt><dd id="recovery-solution"></dd></div>
+                    <div><dt>尝试次数</dt><dd id="recovery-attempts"></dd></div>
+                    <div><dt>付费调用风险</dt><dd id="recovery-paid-risk"></dd></div>
+                    <div><dt>已保护产物</dt><dd id="recovery-artifacts"></dd></div>
+                    <div><dt>最短操作</dt><dd id="recovery-next-action"></dd></div>
+                    <div><dt>下次恢复时间</dt><dd id="recovery-next-time"></dd></div>
+                  </dl>
+                </section>
+                <section id="ip-snapshot-confirmation" class="ip-snapshot-confirmation hidden" aria-live="polite">
+                  <header><div><span>IP_SNAPSHOT_CONFIRMATION_REQUIRED</span><h3>确认本任务资料冻结快照</h3><p id="ip-snapshot-status">正在读取服务端资料范围。</p></div><b id="ip-snapshot-state">待确认</b></header>
+                  <dl class="ip-snapshot-grid">
+                    <div><dt>IP / 内容线</dt><dd id="ip-snapshot-scope">--</dd></div>
+                    <div><dt>档案版本</dt><dd id="ip-snapshot-version">--</dd></div>
+                              <div><dt>事实</dt><dd id="ip-snapshot-facts">由服务端按冻结快照筛选</dd></div>
+                              <div><dt>偏好</dt><dd id="ip-snapshot-preferences">由服务端按内容线与样本阈值筛选</dd></div>
+                    <div><dt>授权</dt><dd id="ip-snapshot-authorizations">--</dd></div>
+                    <div><dt>效果经验</dt><dd id="ip-snapshot-performance">--</dd></div>
+                    <div><dt>敏感项</dt><dd id="ip-snapshot-sensitive">敏感事实永不进入生成提示词</dd></div>
+                    <div><dt>冻结快照</dt><dd id="ip-snapshot-id">尚未由服务端冻结</dd></div>
+                  </dl>
+                  <label class="checkline"><input id="ip-snapshot-personal-consent" type="checkbox" disabled />个人事实仅能在服务端可接收明确同意时进入本任务</label>
+                  <p class="inline-status" id="ip-snapshot-consent-note">当前一键确认接口不接收 personal_fact_ids；个人事实保持排除，不能在此伪造同意。</p>
+                  <div class="ip-snapshot-actions"><button id="ip-snapshot-refresh" type="button" class="secondary">刷新服务端状态</button><button id="ip-snapshot-confirm" type="button">确认并冻结资料</button><button id="ip-snapshot-continue" type="button" disabled>继续等待内容准备</button></div>
+                </section>
+                <section id="content-review-panel" class="content-review-panel hidden">
+                  <div class="style-gate-head"><div><span>CONTENT REVIEW REQUIRED</span><h3>先复核并冻结内容</h3><p>完整对标逐字稿、原创改写和制作方向均已自动填写。保存不会重写你的稿件，确认后才进入风格选择。</p></div><b>不渲染</b></div>
+                  <section id="data-driven-review-source" class="data-driven-review-source hidden"></section>
+                  <div class="content-review-tabs" role="tablist" aria-label="内容审阅">
+                    <button type="button" data-review-tab="benchmark" class="active">对标原稿</button>
+                    <button type="button" data-review-tab="rewrite">原创改写</button>
+                    <button type="button" data-review-tab="changes">修改分析</button>
+                    <button type="button" data-review-tab="facts">素材与事实</button>
+                    <button type="button" data-review-tab="form">内容与口播方向</button>
+                  </div>
+                  <div class="content-review-view active" data-review-view="benchmark">
+                    <div id="transcript-completeness" class="transcript-completeness"></div>
+                    <button id="retranscribe-benchmark" type="button" class="secondary">重新转写对标</button>
+                    <label><span id="source-script-review-label">对标视频完整原文案</span><textarea id="benchmark-original-transcript" rows="8" readonly></textarea></label>
+                    <div id="benchmark-original-timeline" class="review-timeline"></div>
+                    <div id="benchmark-analysis-details" class="benchmark-analysis-details"></div>
+                  </div>
+                  <div class="content-review-view" data-review-view="rewrite">
+                    <div id="rewrite-comparison" class="rewrite-comparison"></div>
+                  </div>
+                  <div class="content-review-view" data-review-view="changes">
+                    <div id="rewrite-change-analysis" class="change-analysis"></div>
+                  </div>
+                  <div class="content-review-view" data-review-view="facts">
+                    <div id="content-fact-ledger" class="fact-ledger"></div>
+                    <div class="review-copy-details">
+                      <section><h4>字幕重读</h4><div id="content-subtitle-emphasis"></div></section>
+                      <section><h4>画面备注</h4><div id="content-visual-notes"></div></section>
+                    </div>
+                    <div id="content-material-summary" class="material-summary"></div>
+                  </div>
+                  <div class="content-review-view" data-review-view="form">
+                    <form id="content-review-form" class="content-review-form">
+                      <fieldset class="content-review-fieldset wide">
+                        <legend>冻结文案</legend>
+                        <div class="content-review-fields">
+                          <label>标题<input name="title" maxlength="120" /></label>
+                          <label>前2秒钩子<input name="hook" maxlength="240" /></label>
+                          <label class="wide">15–25秒主稿<textarea name="primary_script" rows="7"></textarea></label>
+                          <label class="wide">45–60秒人工备选稿<textarea name="alternate_script" rows="7"></textarea></label>
+                          <label class="wide">简介<textarea name="description" rows="3"></textarea></label>
+                          <label>标签（逗号分隔）<input name="tags" /></label>
+                          <label>封面文案（每行一个）<textarea name="cover_variants" rows="3"></textarea></label>
+                          <label class="wide">CTA<input name="cta" /></label>
+                        </div>
+                      </fieldset>
+                      <fieldset class="content-review-fieldset wide">
+                        <legend>账号与视频方向</legend>
+                        <div class="content-review-fields">
+                          <label>账号赛道<input id="content-lane" required name="content_lane" maxlength="200" /></label>
+                          <label>目标受众<input id="content-audience" required name="audience" maxlength="300" /></label>
+                          <label class="wide">视频方向<input id="video-direction" required name="video_direction" maxlength="300" /></label>
+                          <label class="wide">核心观点<textarea id="content-core-point" name="core_point" rows="2" maxlength="500"></textarea></label>
+                          <label class="wide">希望观众行动<textarea id="desired-action" name="desired_action" rows="2" maxlength="500"></textarea></label>
+                          <label class="wide">事实边界<textarea id="fact-boundary" name="fact_boundary" rows="3" maxlength="1000"></textarea></label>
+                        </div>
+                      </fieldset>
+                      <fieldset class="content-review-fieldset wide">
+                        <legend>口播声音方向</legend>
+                        <div class="delivery-profile-grid">
+                          <label>语速<input id="delivery-speed" name="delivery_speed" type="number" min="0.75" max="1.25" step="0.01" /></label>
+                          <label>音高<input id="delivery-pitch" name="delivery_pitch" type="number" min="-10" max="10" step="1" /></label>
+                          <label>情绪
+                            <select id="delivery-emotion" name="delivery_emotion">
+                              <option value="natural_confident">自然自信</option>
+                              <option value="warm_explainer">温暖讲解</option>
+                              <option value="urgent_reminder">紧迫提醒</option>
+                            </select>
+                          </label>
+                          <label>能量<input id="delivery-energy" name="delivery_energy" type="number" min="1" max="5" step="1" /></label>
+                          <label class="wide">重读词（逗号分隔）<input id="delivery-emphasis" name="delivery_emphasis" /></label>
+                          <label class="wide">停顿计划（每行一条）<textarea id="delivery-pause-plan" name="delivery_pause_plan" rows="3"></textarea></label>
+                          <label class="wide">自定义声音方向<textarea id="delivery-custom-direction" name="delivery_custom_direction" rows="3" maxlength="1000"></textarea></label>
+                        </div>
+                      </fieldset>
+                      <div class="content-gate-actions wide">
+                        <button id="save-content-edits" type="submit">直接保存修改</button>
+                        <button id="regenerate-content-from-context" type="button" class="secondary">按赛道方向重新生成</button>
+                        <button id="confirm-frozen-content" type="button" class="confirm-content-action">确认冻结内容</button>
+                      </div>
+                    </form>
+                  </div>
+                </section>
+                <section id="form-selection-panel" class="form-selection-panel hidden">
+                  <div class="style-gate-head"><div><span>FORM SELECTION REQUIRED</span><h3>确认本条视频表现形式</h3><p>先确认形式和授权边界，再继续后续制作；权威来源轮换后必须重新确认。</p></div><b id="form-gate-state">待确认</b></div>
+                  <dl class="form-state-ledger">
+                    <div><dt>状态版本</dt><dd id="form-status-revision">--</dd></div>
+                    <div><dt>权威 generation</dt><dd id="form-generation-id">--</dd></div>
+                    <div><dt>当前形式</dt><dd id="form-current-selection">--</dd></div>
+                    <div><dt>重验证</dt><dd id="form-revalidation-state">--</dd></div>
+                  </dl>
+                  <div id="form-blocking-state" class="form-blocking-state hidden"></div>
+                  <div id="form-candidate-grid" class="form-candidate-grid"></div>
+                  <div class="form-gate-actions"><button id="confirm-form-selection" type="button">确认形式</button><button id="continue-production" type="button" class="secondary">继续制作</button></div>
+                </section>
+                <section id="style-selection-panel" class="style-selection-panel hidden">
+                  <div class="style-gate-head"><div><span>STYLE SELECTION REQUIRED</span><h3>内容已冻结，请确认制作风格</h3><p>这里只选择 HyperFrames 制作风格；确认后才会调用数字人或最终渲染。</p></div><b>HyperFrames 主渲染</b></div>
+                  <div class="style-candidate-head"><div><h3>选择本条视频的制作风格</h3><p>推荐会随内容、对标结构和现有素材变化，不机械固定排序。</p></div><button id="refresh-style-candidates" type="button" class="secondary">换一批风格</button></div>
+                  <div id="style-candidate-grid" class="style-candidate-grid"></div>
+                  <label class="custom-style-requirements">自定义要求<textarea id="custom-style-requirements" rows="3" placeholder="例如：转场克制、保留更多人物表情、证据窗放右上角"></textarea></label>
+                  <div class="style-gate-actions"><button id="adopt-recommended-style" type="button" class="secondary">采用推荐</button><button id="confirm-style-selection" type="button">确认风格并继续制作</button></div>
+                </section>
+                <section id="heygen-web-handoff" class="heygen-web-handoff hidden">
+                  <div class="heygen-handoff-head"><div><span>HEYGEN WEB HANDOFF</span><h3>网页订阅额度生成</h3></div><button id="open-heygen-web" type="button">打开 HeyGen 网页</button></div>
+                  <div class="heygen-handoff-fields">
+                    <section><span>标题</span><b id="heygen-handoff-title"></b><button type="button" class="secondary" data-copy-handoff="title">复制标题</button></section>
+                    <section><span>Avatar ID</span><b id="heygen-handoff-avatar"></b><button type="button" class="secondary" data-copy-handoff="avatar_id">复制 Avatar ID</button></section>
+                    <section><span>Voice ID</span><b id="heygen-handoff-voice"></b><button type="button" class="secondary" data-copy-handoff="voice_id">复制 Voice ID</button></section>
+                    <section class="wide"><span>冻结口播稿</span><div id="heygen-handoff-script"></div><button type="button" class="secondary" data-copy-handoff="approved_script">复制冻结稿</button></section>
+                  </div>
+                  <form id="heygen-web-import-form" class="heygen-web-import-form">
+                    <label>HeyGen 下载的 MP4<input required type="file" name="file" accept="video/mp4,.mp4" /></label>
+                    <button type="submit">导入 HeyGen 成片并从断点继续</button>
+                  </form>
+                </section>
+                <section id="speech-manual-review" class="speech-manual-review hidden" aria-live="polite">
+                  <div class="speech-manual-review-head"><div><span>SPEECH QA REVIEW REQUIRED</span><h3>语音质量需要人工复核</h3><p>当前任务已停止，不会进入 HyperFrames，也不会重新调用付费数字人。</p></div><b>阻断中</b></div>
+                  <dl class="speech-qa-grid">
+                    <div><dt>内容版本</dt><dd id="speech-review-revision"></dd></div>
+                    <div><dt>冻结时间</dt><dd id="speech-review-frozen-at"></dd></div>
+                    <div><dt>导演参数</dt><dd id="speech-review-director"></dd></div>
+                    <div><dt>Provider 支持参数</dt><dd id="speech-review-supported"></dd></div>
+                    <div><dt>Provider 实际应用</dt><dd id="speech-review-applied"></dd></div>
+                    <div><dt>实测语速</dt><dd id="speech-review-rate"></dd></div>
+                    <div><dt>逐字一致性</dt><dd id="speech-review-transcript"></dd></div>
+                    <div><dt>停顿诊断</dt><dd id="speech-review-pauses"></dd></div>
+                    <div class="wide"><dt>QA 状态</dt><dd id="speech-review-status"></dd></div>
+                  </dl>
+                  <video id="speech-review-video" controls playsinline preload="metadata"></video>
+                  <label class="checkline"><input id="speech-review-listened" type="checkbox" /> 我已完整试听数字人原片，并理解这里只能放行音量、节奏或强调词等软性告警</label>
+                  <label>人工复核备注<textarea id="speech-review-note" rows="2" placeholder="例如：已完整试听，声音清楚，接受当前响度"></textarea></label>
+                  <div class="speech-review-actions">
+                    <button id="reject-speech-review" type="button" class="secondary">退回重新制作</button>
+                    <button id="approve-speech-review" type="button">试听后确认通过</button>
+                  </div>
+                </section>
+                <button id="one-click-retry" type="button" class="secondary one-click-retry hidden">从断点继续这条任务</button>
+              </div>
+            </article>
+
+            <article id="one-click-result" class="panel one-click-result hidden">
+              <div class="section-head"><div><p class="kicker">READY TO REVIEW</p><h2>克隆音色数字人 HyperFrames 主版已准备</h2><p id="one-click-provider">自动生成结果</p></div><button id="copy-one-click" type="button" class="secondary">复制全部文案</button></div>
+              <div class="one-click-output-grid">
+                <div class="one-click-video">
+                  <b class="output-label">克隆音色数字人 HyperFrames 主版</b>
+                  <video id="one-click-video" controls playsinline></video>
+                  <p>本次成片由本人授权 Avatar 和克隆音色按冻结新稿重新生成，未使用对标音画或旧真人口播。</p>
+                  <section class="cover-review-card">
+                    <div><span>网感封面</span><small>已淘汰张口/闭眼/歪头帧，可切换两张版式备选</small></div>
+                    <div id="one-click-covers" class="cover-gallery"></div>
+                  </section>
+                  <button id="open-one-click-review" type="button">打开完整成片审核</button>
+                </div>
+                <div class="copy-package">
+                  <section><span>爆款标题</span><h3 id="one-click-title"></h3></section>
+                  <section><span>前2秒真实钩子</span><p id="one-click-hook" class="result-hook"></p></section>
+                  <section><span>15-25秒默认短版</span><div id="one-click-script" class="result-script"></div><small>这是本次唯一送入数字人和 HyperFrames 的冻结新稿。</small></section>
+                  <section><span>45-60秒人工备选</span><div id="one-click-long-script" class="result-script"></div><small>仅供人工比较，不会自动生成、渲染或发布。</small></section>
+                  <section><span>前2秒与封面诊断</span><div id="one-click-editor-diagnostics"></div></section>
+                  <section class="copy-tags"><span>关键词 / 标签 / 关联词</span><div id="one-click-terms"></div></section>
+                  <section><span>对标结构拆解</span><ul id="one-click-patterns"></ul></section>
+                  <section><span>已选制作风格</span><div id="selected-style-summary"></div><button id="rerender-selected-style" type="button" class="secondary">重新选择风格</button></section>
+                </div>
+              </div>
+              <div id="benchmark-deep-analysis" class="benchmark-deep-analysis hidden">
+                <div class="benchmark-analysis-head">
+                  <div><p class="kicker">BENCHMARK DEEP READ</p><h3>完整逐字稿与每 2.5 秒爆款拆解</h3><p>只学习结构、钩子、话术和画面节奏，不保存对标视频。</p></div>
+                  <span id="benchmark-analysis-provider" class="score-badge">分析中</span>
+                </div>
+                <div id="benchmark-analysis-stats" class="benchmark-analysis-stats"></div>
+                <div class="benchmark-summary-grid">
+                  <section><span>停留钩子</span><div id="benchmark-hook-summary"></div></section>
+                  <section><span>内容结构</span><div id="benchmark-structure-summary"></div></section>
+                  <section><span>核心要点</span><div id="benchmark-talking-points"></div></section>
+                  <section><span>话术机制</span><div id="benchmark-rhetoric"></div></section>
+                  <section class="wide"><span>画面节奏与可复用规则</span><div id="benchmark-visual-rules"></div></section>
+                </div>
+                <details class="benchmark-transcript"><summary>查看完整逐字稿</summary><div id="benchmark-full-transcript"></div></details>
+                <div class="benchmark-timeline-head"><b>音画时间轴</b><small>每格对应约 2.5 秒；逐字稿、画面功能与信息角色同步显示</small></div>
+                <div id="benchmark-analysis-timeline" class="benchmark-analysis-timeline"></div>
+              </div>
+              <div id="digital-human-result" class="digital-human-result hidden">
+                <div><p class="kicker">SCRIPT &amp; SPEECH LOCK</p><h3 id="digital-result-title">数字人主版真实性校验</h3><p id="digital-result-message"></p></div>
+                <div class="digital-result-grid">
+                  <section><span>形象</span><b id="digital-result-appearance">—</b><small>本人授权 HeyGen Avatar</small></section>
+                  <section><span>音色</span><b id="digital-result-voice">—</b><small>本人授权克隆音色</small></section>
+                  <section><span>新稿一致性</span><b id="digital-result-script">—</b><small>未达阈值不会进入剪辑</small></section>
+                  <section><span>主版状态</span><b id="digital-result-provider">—</b><small>发布前仍需人工确认</small></section>
+                </div>
+                <div id="visual-engine-result" class="visual-engine-result"></div>
+              </div>
+              <div class="automation-report">
+                <div class="automation-report-head"><div><p class="kicker">AUTO ENHANCEMENT REPORT</p><h3>参考视频里的自动化能力，已经落到本次任务</h3></div><span id="one-click-audit-score" class="score-badge">审查中</span></div>
+                <div class="automation-grid">
+                  <section><span>合规自动审查</span><div id="one-click-audit"></div></section>
+                  <section><span>对标风格学习</span><div id="one-click-style"></div></section>
+                  <section class="wide"><span>连续选题与封面</span><div id="one-click-topics" class="topic-list"></div></section>
+                  <section><span>成片视觉包装</span><div id="one-click-visuals"></div></section>
+                  <section><span>全网差异化发布包</span><div id="one-click-platforms" class="platform-chips"></div></section>
+                </div>
+              </div>
+              <div class="production-chain">
+                <div class="automation-report-head"><div><p class="kicker">PRODUCTION CHAIN</p><h3>口播已被翻译成逐批可复核的制作任务</h3><p id="production-boundary">AI做执行，人做证据、语义和最终审美判断。</p></div><span id="production-chain-score" class="score-badge">规划中</span></div>
+                <div class="production-chain-grid">
+                  <section class="safe-zone-panel">
+                    <span>拍摄与包装安全区</span>
+                    <div class="safe-stage" aria-label="主体、证据、标题和字幕安全区预览">
+                      <i class="safe-subject">数字人主体</i>
+                      <i class="safe-evidence">证据</i>
+                      <i class="safe-title">扩展标题</i>
+                      <i class="safe-caption">动态字幕</i>
+                    </div>
+                    <small id="safe-zone-rule"></small>
+                  </section>
+                  <section>
+                    <span>每30秒独立制作与验收</span>
+                    <div id="production-batches" class="batch-list"></div>
+                  </section>
+                  <section class="wide visual-beat-section">
+                    <div class="visual-beat-heading"><span>高密度效果时间轴（每2–3秒换一种表达）</span><small id="visual-beat-rule"></small></div>
+                    <div id="visual-beat-timeline" class="visual-beat-timeline"></div>
+                    <div id="visual-beat-legend" class="visual-beat-legend"></div>
+                  </section>
+                  <section class="wide">
+                    <span>语义制作任务表（标题不是字幕复读机）</span>
+                    <div id="semantic-tasks" class="semantic-task-list"></div>
+                  </section>
+                  <section class="wide rule-library-section">
+                    <span>返修经验规则库</span>
+                    <div id="production-rules" class="rule-list"></div>
+                    <form id="production-rule-form" class="rule-form">
+                      <select name="category" aria-label="规则分类"><option>标题</option><option>证据</option><option>安全区</option><option>素材</option><option>工程</option><option>导出</option></select>
+                      <input name="trigger" required placeholder="什么情况下触发这条规则" />
+                      <input name="rule" required placeholder="下一次必须遵守什么" />
+                      <button type="submit" class="secondary">把这次纠错写入规则库</button>
+                    </form>
+                  </section>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel deferred-panel hidden">
+              <div><p class="kicker">ADVANCED TOOLS</p><h2>所有手动字段已降为高级设置</h2><p>需要人工微调时再从左侧展开，不影响一键工作流。</p></div>
+              <div class="deferred-list"><span>账号/对标</span><span>脚本工坊</span><span>素材与BGM</span><span>账号管理</span></div>
+            </article>
+          </section>
+
+          <section class="view hidden" data-panel="sources">
+            <article class="panel hidden">
+              <div class="panel-title"><span>02</span><div><h2>链接导入</h2><p>直接粘贴完整的抖音/TikTok分享文本。</p></div></div>
+              <form id="link-form">
+                <label>分享文本或链接<textarea name="text" rows="3" placeholder="例：7.69 ... https://v.douyin.com/... 复制此链接"></textarea></label>
+                <label class="checkline"><input type="checkbox" name="rights_confirmed" /> 我是素材本人或已获得剪辑授权（不勾选时仅做对标分析）</label>
+                <button type="submit">创建后台导入任务</button>
+                <p id="link-status" class="inline-status">等待导入</p>
+                <div id="link-progress" class="import-progress hidden">
+                  <div class="import-progress-track"><i id="link-progress-bar"></i></div>
+                  <div class="import-progress-meta"><span id="link-progress-stage">等待任务</span><span id="link-progress-size">0 MB</span></div>
+                  <button id="link-retry" type="button" class="secondary hidden">从断点继续</button>
+                </div>
+              </form>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><span>设</span><div><h2>一次性本地素材设置</h2><p>上传可复用的本人口播原片或授权BGM；以后一键任务自动选择。</p></div></div>
+              <form id="asset-form" class="inline-form">
+                <label>口播原片或BGM<input required type="file" name="file" accept="video/*,audio/*" /></label>
+                <label>素材名称<input name="title" placeholder="例：本人口播原片 / 轻快无人声BGM" /></label>
+                <label>标签<input name="tags" placeholder="多个标签用英文逗号分隔" /></label>
+                <label class="checkline"><input required type="checkbox" name="rights_confirmed" /> 已确认本人所有或拥有可用授权</label>
+                <button type="submit">上传并入库</button>
+              </form>
+              <div id="asset-list" class="asset-list"></div>
+            </article>
+          </section>
+
+          <section class="view hidden" data-panel="strategy">
+            <article class="panel">
+              <div class="panel-title"><span>03</span><div><h2>账号与对标分析</h2><p>分析结构、信息差和可复用模式，不复制对方原稿。</p></div></div>
+              <form id="strategy-form">
+                <div class="three">
+                  <label>账号名<input name="account_name" /></label>
+                  <label>一句话定位<input name="positioning" /></label>
+                  <label>核心人群<input name="audience" /></label>
+                </div>
+                <label>真实凭证<textarea name="proof" rows="2" placeholder="你真实做过什么，有哪些可核验的过程或交付物"></textarea></label>
+                <div class="two">
+                  <label>三个内容支柱<input name="content_pillars" /></label>
+                  <label>统一CTA<input name="cta" /></label>
+                </div>
+                <div class="divider"><span>本次对标样本</span></div>
+                <div class="two">
+                  <label>对标标题<input name="benchmark_title" /></label>
+                  <label>对标前3秒<input name="benchmark_hook" /></label>
+                </div>
+                <label>对标链接<input name="benchmark_url" /></label>
+                <label>你观察到的爆点结构<textarea name="benchmark_notes" rows="3"></textarea></label>
+                <button type="submit">保存并生成分析</button>
+              </form>
+            </article>
+            <article id="analysis-result" class="panel hidden"></article>
+          </section>
+
+          <section class="view hidden" data-panel="scripts">
+            <article class="panel">
+              <div class="panel-title"><span>04</span><div><h2>原创脚本工坊</h2><p>按「特定人群 + 特定问题 + 对应结果 + 可信凭证」生成。</p></div></div>
+              <form id="script-form">
+                <div class="three">
+                  <label>内容线<select name="content_line"><option value="education">知识内容</option><option value="business">品牌内容</option></select></label>
+                  <label>任务<select name="objective"><option>认知</option><option>信任</option><option>案例</option><option>预筛</option><option>P0导向</option></select></label>
+                  <label>目标时长<select name="duration"><option value="45">45秒</option><option value="60" selected>60秒</option><option value="90">90秒</option><option value="180">3分钟</option></select></label>
+                </div>
+                <label>本期选题<input required name="topic" placeholder="例：孩子第一次用AI完成真实项目" /></label>
+                <div class="two"><label>特定人群<input name="audience" /></label><label>特定问题<input name="pain" /></label></div>
+                <div class="two"><label>对应结果<input name="result" /></label><label>可信凭证<input name="evidence" placeholder="必须是真实经历/过程/交付物" /></label></div>
+                <label>CTA（留空则使用品牌默认）<input name="cta" /></label>
+                <button type="submit">生成 3 个可拍版本</button>
+              </form>
+            </article>
+            <div id="script-results" class="script-results"></div>
+          </section>
+
+          <section class="view hidden" data-panel="accounts">
+            <article class="panel">
+              <div class="section-head">
+                <div><p class="kicker">ACCOUNT MATRIX</p><h2>全网账号管理</h2><p>不保存密码；每个平台只保存账号别名、发布开关与必要参数，登录态由平台 Cookie 管理。</p></div>
+                <span id="account-ready-score" class="score-badge">0 / 1</span>
+              </div>
+              <div class="account-toolbar">
+                <div><b>一次配置，持续巡检登录态</b><p id="account-summary">正在读取账号矩阵…</p></div>
+                <div class="account-toolbar-actions"><button id="save-accounts" type="button" class="secondary">保存账号矩阵</button><button id="check-all-accounts" type="button">检查全部已启用账号</button></div>
+              </div>
+              <div id="account-cards" class="account-card-grid"></div>
+            </article>
+            <article class="panel preflight-panel">
+              <div><p class="kicker">PUBLISH PREFLIGHT</p><h2>自动发布前置条件</h2></div>
+              <ol><li>启用要分发的平台并填写账号别名</li><li>按需开启定时巡检；自动恢复仍需本人扫码或二次验证</li><li>发布前必须重新预检并完成三道人工确认</li></ol>
+              <p id="preflight-status" class="account-status">等待账号检查</p>
+            </article>
+          </section>
+
+          <section class="view hidden" data-panel="production">
+            <article class="panel ip-agent-panel">
+              <div class="section-head">
+                <div><p class="kicker">TEXT-FIRST IP VIDEO</p><h2>旁白混剪 · HyperFrames</h2><p>先生成剪辑策略，确认后才生成旁白、混剪、封面和发布包。</p></div>
+                <span id="ip-agent-state" class="score-badge">HyperFrames 在线</span>
+              </div>
+              <form id="ip-autofill-form" class="ip-autofill-form">
+                <div class="ip-autofill-heading"><div><b>IP 全流程自动填写</b><p>只写一句方向，其余从账号档案、授权素材和账号矩阵自动补齐。</p></div><span>不自动发布</span></div>
+                <label>本期方向<input name="direction_hint" placeholder="例：AI剪辑智能体如何让一个人管理多个账号" /></label>
+                <div class="three">
+                  <label>内容线<select name="content_line"><option value="auto">自动判断</option><option value="education">知识内容</option><option value="business">品牌内容</option></select></label>
+                  <label>任务<select name="objective"><option value="auto">自动判断</option><option>认知</option><option>信任</option><option>案例</option><option>预筛</option></select></label>
+                  <label>目标时长<select name="duration"><option value="45">45秒</option><option value="60" selected>60秒</option><option value="90">90秒</option></select></label>
+                </div>
+                <label>对标链接（可留空）<input name="benchmark_url" placeholder="自动使用最近一次对标，也可粘贴本期抖音链接" /></label>
+                <button type="submit">一键填写 IP 全流程</button>
+              </form>
+              <section id="ip-autofill-result" class="ip-autofill-result hidden" aria-live="polite"></section>
+              <form id="ip-video-plan-form">
+                <div class="two">
+                  <label>发布标题<input required name="title" maxlength="80" /></label>
+                  <label>前三秒钩子<input required name="hook" maxlength="120" /></label>
+                </div>
+                <label>完整旁白稿<textarea required name="script" rows="8" maxlength="5000"></textarea></label>
+                <div class="three">
+                  <label>内容线<select name="content_line"><option value="education">知识内容</option><option value="business">品牌内容</option></select></label>
+                  <label>中文旁白<select name="voice_name"><option value="zh-CN-XiaoxiaoNeural">晓晓 · 自然女声</option><option value="zh-CN-YunxiNeural">云希 · 自然男声</option><option value="zh-CN-XiaoyiNeural">晓伊 · 明亮女声</option><option value="zh-CN-YunjianNeural">云健 · 稳重男声</option></select></label>
+                  <label>语速 <output id="ip-voice-rate-value">1.0×</output><input type="range" name="voice_rate" min="0.6" max="1.5" step="0.1" value="1" /></label>
+                </div>
+                <label>授权画面素材<select id="ip-source-assets" name="source_asset_ids" multiple size="4"></select></label>
+                <button type="submit">生成剪辑策略</button>
+              </form>
+              <section id="ip-video-strategy" class="ip-video-strategy hidden" aria-live="polite">
+                <div class="ip-strategy-head"><div><span>等待确认</span><h3 id="ip-strategy-name"></h3></div><strong id="ip-strategy-duration"></strong></div>
+                <ol id="ip-strategy-decisions"></ol>
+                <div class="ip-strategy-actions"><button id="ip-video-execute" type="button">确认策略并开始 HyperFrames 成片</button><small>不会自动发布，也不会覆盖历史剪映草稿。</small></div>
+              </section>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><span>02</span><div><h2>本地口播 HyperFrames</h2><p>上传真人原片，本地完成清稿、强句前置、字幕、高级包装和封面。</p></div></div>
+              <form id="job-form">
+                <div class="two source-choice">
+                  <label>直接上传原片<input type="file" name="video" accept="video/mp4,video/quicktime,.m4v,.webm" /></label>
+                  <label>或从素材库选择<select name="source_asset_id" id="source-asset-select"><option value="">不使用素材库</option></select></label>
+                </div>
+                <div class="three">
+                  <label>内容线<select name="content_line"><option value="education">知识内容</option><option value="business">品牌内容</option></select></label>
+                  <label>任务<select name="objective"><option>认知</option><option>信任</option><option>案例</option><option>预筛</option><option>P0导向</option></select></label>
+                  <label>脚本ID<input readonly name="script_id" placeholder="可从脚本工坊带入" /></label>
+                </div>
+                <label>发布标题<input required name="title" value="AI已经进入真实工作，孩子要从会用开始" /></label>
+                <label>前三秒钩子<input required name="hook" value="工厂老板都在用AI，孩子还要等吗？" /></label>
+                <label>已确认脚本<textarea name="script_body" rows="7" placeholder="先在脚本工坊生成并选择，或粘贴自己的可拍稿。"></textarea></label>
+                <div class="benchmark-box">
+                  <div><b>对标重构</b><small>只学习开头结构和节奏，不混入对标视频画面或声音</small></div>
+                  <label>选择对标视频<select name="benchmark_asset_id" id="benchmark-asset-select"><option value="">不使用对标素材</option></select></label>
+                  <label class="checkline"><input type="checkbox" name="rebuild_hook" checked /> 删除弱寒暄，把本人原片里的最强真实观点前置为口播冷开场</label>
+                </div>
+                <div class="bgm-box">
+                  <div><b>BGM自动搭配</b><small>一键流程会从已授权音频中自动选择</small></div>
+                  <label>选择BGM<select name="bgm_asset_id" id="bgm-asset-select"><option value="">不使用BGM</option></select></label>
+                  <label>音量 <output id="bgm-volume-value">8%</output><input type="range" name="bgm_volume" min="0" max="0.35" step="0.01" value="0.08" /></label>
+                  <label class="checkline"><input type="checkbox" name="bgm_ducking" checked /> 人声出现时自动压低BGM</label>
+                </div>
+                <button type="submit">创建工作流并开始剪辑</button>
+              </form>
+            </article>
+            <article class="panel jobs-panel">
+              <div class="panel-title"><span>列</span><div><h2>生产队列</h2><p id="queue-note">等待任务</p></div></div>
+              <div id="jobs" class="jobs"></div>
+            </article>
+          </section>
+
+          <section class="view hidden" data-panel="bgm">
+            <article class="panel slim-capability-panel">
+              <div class="panel-title"><span>03</span><div><h2>智能 BGM</h2><p>不再要求每条视频手动挑选，只从本地已授权音频中自动匹配。</p></div></div>
+              <div class="slim-rule-grid">
+                <section><i>01</i><b>授权优先</b><small>没有授权素材时安全留空，不乱配网络音频。</small></section>
+                <section><i>02</i><b>语义匹配</b><small>按口播节奏、人群和内容任务选择轻量BGM。</small></section>
+                <section><i>03</i><b>人声优先</b><small>默认8%音量，人声出现时自动压低。</small></section>
+              </div>
+              <div class="slim-status-line"><div><b id="bgm-auto-state">正在读取本地BGM…</b><p id="bgm-auto-list">仅统计已确认授权的音频。</p></div><button type="button" class="secondary" data-go="sources">补充授权BGM</button></div>
+            </article>
+          </section>
+
+          <section id="review-panel" class="panel view hidden" data-panel="review">
+            <div class="panel-title"><span>07</span><div><h2>成片审核</h2><p id="detail-status">请先在生产队列打开任务</p></div></div>
+            <div class="review-grid">
+              <div class="phone-preview"><video id="video-preview" controls playsinline></video></div>
+              <div>
+                <div id="benchmark-review" class="benchmark-review hidden"></div>
+                <section id="review-cover-card" class="cover-review-card hidden">
+                  <div><span>发布封面三选一</span><small id="review-cover-rule">系统已自动选主封面</small></div>
+                  <div id="review-covers" class="cover-gallery review-cover-gallery"></div>
+                </section>
+                <div id="qa-checks" class="check-grid"></div>
+                <h3>清稿字幕</h3><div id="transcript" class="transcript"></div>
+                <div id="artifacts" class="artifact-grid"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel view hidden" data-panel="publish">
+            <div class="panel-title"><span>04</span><div><h2>热点文案与全网发布</h2><p id="publish-capability">自动填写标题、说明、关联词和分平台发布包</p></div></div>
+            <div class="publish-automation-strip"><section><b>文案自动填写</b><small>标题、说明、关键词、标签与CTA</small></section><section><b>热点语义关联</b><small>只匹配与本条内容高相关的话题，不硬蹭无关热点</small></section><section><b>分平台改写</b><small>按抖音、小红书、B站、视频号等规则输出</small></section></div>
+            <section class="publish-account-summary-panel">
+              <div class="publish-account-summary-head"><div><b>本次发布账号</b><small>显示账号别名、登录状态和最近检查；不会自动登录或发布。</small></div><button type="button" class="secondary" data-go="accounts">管理账号</button></div>
+              <div id="publish-account-summary" class="publish-account-summary"><span>正在读取账号状态…</span></div>
+            </section>
+            <div class="publish-grid">
+              <div class="publish-copy"><h3 id="publish-title">发布标题</h3><p id="publish-desc"></p><p id="publish-tags" class="tags"></p><button id="copy-pack" type="button" class="secondary">复制发布文案</button></div>
+              <div class="gates">
+                <button type="button" class="secondary" data-go="accounts">一次性账号登录设置</button>
+                <div><b>本次发送平台</b><small>默认显示已启用平台；每个平台必须单独人工确认。</small><div id="publish-targets" class="publish-targets"><span>请先配置账号</span></div></div>
+                <div id="publish-target-confirmations" class="publish-target-confirmations"><small>选择平台后，这里会显示对应的人工确认项。</small></div>
+                <p id="publish-preflight" class="account-status">等待账号预检</p>
+                <label><input type="checkbox" data-gate="script" /> 文案已确认</label>
+                <label><input type="checkbox" data-gate="video" /> 成片已确认</label>
+                <label><input type="checkbox" data-gate="platform" /> 平台信息已确认</label>
+                <button id="publish-action" type="button" disabled>人工确认后发送</button>
+                <small id="publish-status">不会绕过登录、预检与人工确认。</small>
+              </div>
+            </div>
+            <div id="publish-results" class="publish-results"></div>
+          </section>
+
+          <section class="view hidden" data-panel="metrics">
+            <article class="panel">
+              <div class="panel-title"><span>05</span><div><h2>数据复盘与下一条方向</h2><p>只根据真实发布后的观看、互动和线索数据给建议；数据不全时不伪造结论。</p></div></div>
+              <section id="metrics-sync-status" class="metrics-sync-status">
+                <header class="metrics-sync-head">
+                  <div><b>三平台作品数据</b><p>逐个平台读取内容管理页，保留真实值、同步状态和采集时间。</p></div>
+                  <button id="sync-platform-metrics" type="button" class="secondary">同步全部平台</button>
+                </header>
+                <div id="metrics-platform-list" class="metrics-platform-list"></div>
+              </section>
+              <form id="metrics-form" class="metrics-form">
+                <div class="metrics-grid">
+                  <label>播放<input name="play" /></label><label>完播/平均观看<input name="watch" /></label>
+                  <label>点赞<input name="likes" /></label><label>评论<input name="comments" /></label>
+                  <label>收藏<input name="saves" /></label><label>转发<input name="shares" /></label>
+                  <label>私信<input name="messages" /></label><label>有效家长线索<input name="qualified_parent_leads" /></label>
+                  <label>P0意向<input name="p0_intent" /></label>
+                </div>
+                <label>复盘备注<textarea name="notes" rows="4"></textarea></label>
+                <button id="save-metrics-analysis" type="submit">保存数据并生成下一条方向</button>
+              </form>
+              <header class="next-video-result-heading">
+                <div><span>生成结果</span><h3 id="next-video-result-heading">下一条方向生成结果</h3><p>结果会保存在当前任务中，刷新页面后仍可查看。</p></div>
+                <strong id="next-analysis-progress" class="idle" aria-live="polite">尚未开始分析</strong>
+              </header>
+              <section id="next-video-analysis" class="next-video-analysis empty" aria-labelledby="next-video-result-heading" aria-live="polite"><b>等待真实发布后数据</b><p>填写后会在这里显示优先修改项、下一条角度、标题、钩子和表达形式。</p></section>
+            </article>
+          </section>
+
+          <section id="ip-memory-view" class="view hidden" data-panel="ip-memory">
+            <div class="ip-memory-workspace">
+              <header class="ip-memory-head"><div><p class="kicker">IP MEMORY GOVERNANCE</p><h2>IP记忆</h2><p>资料、授权、版本和冻结快照都以当前 IP 与内容线为边界；页面只展示服务端已读取的记录。</p></div><button id="ip-memory-refresh" type="button" class="secondary" title="刷新当前 IP 的服务端资料">刷新</button></header>
+              <section id="ip-memory-summary" class="ip-memory-section" aria-live="polite"><div class="ip-memory-section-head"><div><span>当前 IP</span><h3 id="ip-memory-name">尚未选择</h3></div><small id="ip-memory-updated">输入已有 IP ID，或创建一个新的 IP。</small></div><form id="ip-memory-load-form" class="ip-memory-inline-form"><label>当前 IP ID<input id="ip-memory-ip-id" name="ip_id" placeholder="ip-..." /></label><button type="submit">读取</button><button id="ip-memory-create-toggle" type="button" class="secondary">新建 IP</button></form><form id="ip-memory-create-form" class="ip-memory-inline-form hidden"><label>IP 名称<input name="display_name" placeholder="例如：本地创作者" required /></label><button type="submit">创建并设为当前 IP</button></form><dl class="ip-memory-summary-grid"><div><dt>内容线</dt><dd id="ip-memory-lane-count">--</dd></div><div><dt>资产</dt><dd id="ip-memory-asset-count">--</dd></div><div><dt>有效授权</dt><dd id="ip-memory-auth-count">--</dd></div><div><dt>当前版本</dt><dd id="ip-memory-version-count">--</dd></div></dl></section>
+
+              <section id="ip-memory-lanes" class="ip-memory-section"><div class="ip-memory-section-head"><div><span>内容线</span><h3>当前启用内容线</h3></div><small>选择内容线后，六问 Q2/Q3/Q6 与推荐范围会随之变化。</small></div><div id="ip-memory-lane-list" class="ip-memory-record-list"><p class="inline-status">等待选择当前 IP。</p></div><form id="ip-memory-lane-form" class="ip-memory-inline-form"><label>名称<input name="name" required /></label><label>受众<input name="audience" required /></label><label>目标<select name="objective"><option value="traffic">流量</option><option value="persona">人设</option><option value="conversion">转化</option><option value="mixed">混合</option></select></label><button type="submit">新增内容线</button></form></section>
+
+              <section id="ip-memory-first-six" class="ip-memory-section"><div class="ip-memory-section-head"><div><span>首次六问</span><h3>补全可确认资料</h3></div><small id="ip-memory-first-six-note">选择内容线后自动恢复已保存答案；保存只进入候选资料，仍需人工确认。</small></div><form id="ip-memory-first-six-form" class="ip-memory-first-six-form"><label><b>Q1 · 全局</b><textarea name="1" rows="2" placeholder="IP 的稳定定位或身份"></textarea></label><label><b>Q2 · 内容线</b><textarea name="2" rows="2" placeholder="该内容线的目标受众"></textarea></label><label><b>Q3 · 内容线</b><textarea name="3" rows="2" placeholder="该内容线长期解决的问题"></textarea></label><label><b>Q4 · 全局</b><textarea name="4" rows="2" placeholder="可核验的真实经历或能力边界"></textarea></label><label><b>Q5 · 全局</b><textarea name="5" rows="2" placeholder="长期禁区、表达限制或敏感提醒"></textarea></label><label><b>Q6 · 内容线</b><textarea name="6" rows="2" placeholder="该内容线希望观众完成的 CTA"></textarea></label><div class="ip-memory-actions"><button type="submit">保存六问</button><button id="ip-memory-first-six-skip" type="button" class="secondary">安全跳过</button></div></form></section>
+
+              <section id="ip-memory-candidates" class="ip-memory-section"><div class="ip-memory-section-head"><div><span>待确认</span><h3>候选事实</h3></div><small>显示当前 IP 的全局候选和当前内容线候选；未经确认不会进入任务。</small></div><form id="ip-memory-candidate-form" class="ip-memory-inline-form"><label>候选内容<input name="statement" required /></label><label>分类<select name="category"><option value="identity">身份</option><option value="experience">经历</option><option value="product">产品</option><option value="case">案例</option><option value="boundary">边界</option></select></label><label>作用域<select name="scope"><option value="global">全局</option><option value="content_lane">内容线</option></select></label><button type="submit">新增待确认候选</button></form><div id="ip-memory-candidate-list" class="ip-memory-record-list"><p class="inline-status">选择 IP 与内容线后读取待确认资料。</p></div></section>
+
+              <section id="ip-memory-facts" class="ip-memory-section"><div class="ip-memory-section-head"><div><span>已确认事实</span><h3>事实与全部来源</h3></div><small>仅展示当前资料版本中的事实，并展开全部候选来源。</small></div><div id="ip-memory-fact-list" class="ip-memory-record-list"><p class="inline-status">选择 IP 与内容线后读取当前正式事实。</p></div></section>
+
+              <section id="ip-memory-assets" class="ip-memory-section"><div class="ip-memory-section-head"><div><span>授权资产</span><h3>资产与授权状态</h3></div><small>仅展示服务端返回的资产与授权记录。</small></div><div id="ip-memory-asset-list" class="ip-memory-record-list"><p class="inline-status">等待选择当前 IP。</p></div></section>
+
+              <section id="ip-memory-learning" class="ip-memory-section"><div class="ip-memory-section-head"><div><span>学习记录</span><h3>偏好提案与效果经验</h3></div><small>当前 IP 与内容线的全部学习证据会自动读取；平台筛选只作用于效果经验。</small></div><form id="ip-memory-learning-form" class="ip-memory-inline-form"><label>平台<input name="platform" placeholder="可选，例如：douyin" /></label><button type="submit" class="secondary">读取平台建议</button></form><div id="ip-memory-learning-list" class="ip-memory-record-list"><p class="inline-status">选择 IP 与内容线后读取学习记录。</p></div></section>
+
+              <section id="ip-memory-versions" class="ip-memory-section"><div class="ip-memory-section-head"><div><span>版本与备份</span><h3>当前资料版本</h3></div><small>恢复会产生新版本；备份状态由本地数据库服务端读取。</small></div><div id="ip-memory-version-detail" class="ip-memory-record-list"><p class="inline-status">等待选择当前 IP。</p></div><div id="ip-memory-backup-detail" class="ip-memory-record-list"><p class="inline-status">等待读取备份状态。</p></div></section>
+
+              <section id="ip-memory-transfer" class="ip-memory-section">
+                <div class="ip-memory-section-head"><div><span>转移</span><h3>导出与 dry-run 导入</h3></div><small>导出不包含密钥或平台认证状态；导入必须先校验 manifest、全部哈希和 ID 重映射。</small></div>
+                <div class="ip-memory-transfer-grid">
+                  <section><h4>导出当前 IP</h4><p>下载结构化资料、版本、快照索引、资产清单和授权状态。云端资产只记录 Provider ID，不复制供应商文件。</p><button id="ip-memory-export" type="button">导出 ZIP</button></section>
+                  <form id="ip-memory-import-form"><h4>导入预检</h4><label>IP 资料 ZIP<input id="ip-memory-import-file" name="package" type="file" accept=".zip,application/zip" required /></label><button type="submit" class="secondary">校验并预演</button></form>
+                </div>
+                <section id="ip-memory-import-preview" class="ip-memory-import-preview hidden" aria-live="polite">
+                  <header><div><span>DRY RUN</span><h4>导入预演结果</h4></div><b id="ip-memory-import-hash-state">等待校验</b></header>
+                  <dl class="ip-memory-summary-grid"><div><dt>来源 IP</dt><dd id="ip-memory-import-source">--</dd></div><div><dt>ID 重映射</dt><dd id="ip-memory-import-id-count">--</dd></div><div><dt>缺失/云端资产</dt><dd id="ip-memory-import-asset-warnings">--</dd></div><div><dt>不可用授权</dt><dd id="ip-memory-import-auth-warnings">--</dd></div></dl>
+                  <div id="ip-memory-import-conflicts" class="ip-memory-record-list"></div>
+                  <label>应用方式<select id="ip-memory-import-mode"><option value="new_ip" selected>新建独立 IP（推荐）</option><option value="merge">合并到当前 IP（需逐项解决事实冲突）</option></select></label>
+                  <div class="ip-memory-actions"><button id="ip-memory-import-apply" type="button" disabled>确认并应用导入</button><button id="ip-memory-import-cancel" type="button" class="secondary">取消预演</button></div>
+                </section>
+                <p id="ip-memory-transfer-status" class="inline-status">尚未执行迁移操作。</p>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js?v=1.6.1-ip-memory-governance-2"></script>
+  </body>
+</html>

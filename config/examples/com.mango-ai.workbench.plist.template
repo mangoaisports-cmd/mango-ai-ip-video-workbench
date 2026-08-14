@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.mango-ai.ip-video-workbench</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>REPLACE_WITH_PYTHON_PATH</string>
+    <string>-m</string>
+    <string>uvicorn</string>
+    <string>app.main:app</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>8765</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>REPLACE_WITH_WORKBENCH_DIRECTORY</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>MANGO_DATA_ROOT</key>
+    <string>REPLACE_WITH_DATA_DIRECTORY</string>
+    <key>MANGO_CONFIG_ROOT</key>
+    <string>REPLACE_WITH_CONFIG_DIRECTORY</string>
+    <key>MANGO_ENABLE_PUBLISH</key>
+    <string>false</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>

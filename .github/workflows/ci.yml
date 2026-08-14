@@ -1,0 +1,36 @@
+name: Offline Public Checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      MANGO_ENABLE_PUBLISH: "false"
+      MANGO_DATA_ROOT: ${{ runner.temp }}/mango-public-data
+      MANGO_CONFIG_ROOT: ${{ runner.temp }}/mango-public-config
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install locked dependencies
+        run: python -m pip install -r requirements.lock
+      - name: Run offline verification
+        run: bash scripts/run_public_checks.sh --artifact-dir "${RUNNER_TEMP}/mango-public-artifacts"
+      - name: Store verified source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: mango-ai-ip-video-workbench-public-check
+          path: ${{ runner.temp }}/mango-public-artifacts
+          if-no-files-found: error
