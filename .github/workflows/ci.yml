@@ -14,8 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MANGO_ENABLE_PUBLISH: "false"
-      MANGO_DATA_ROOT: ${{ runner.temp }}/mango-public-data
-      MANGO_CONFIG_ROOT: ${{ runner.temp }}/mango-public-config
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +25,10 @@ jobs:
       - name: Install locked dependencies
         run: python -m pip install -r requirements.lock
       - name: Run offline verification
-        run: bash scripts/run_public_checks.sh --artifact-dir "${RUNNER_TEMP}/mango-public-artifacts"
+        run: |
+          export MANGO_DATA_ROOT="${RUNNER_TEMP}/mango-public-data"
+          export MANGO_CONFIG_ROOT="${RUNNER_TEMP}/mango-public-config"
+          bash scripts/run_public_checks.sh --artifact-dir "${RUNNER_TEMP}/mango-public-artifacts"
       - name: Store verified source archive
         uses: actions/upload-artifact@v4
         with:

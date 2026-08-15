@@ -197,6 +197,23 @@ class PublicReleaseContractTests(unittest.TestCase):
         ):
             self.assertNotIn(prohibited, automation_without_empty_provider_config)
 
+    def test_ci_uses_runner_temp_only_inside_shell_steps(self):
+        for relative in (
+            ".github/workflows/ci.yml",
+            ".github/workflows/release-verify.yml",
+        ):
+            workflow = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertNotIn("MANGO_DATA_ROOT: ${{ runner.temp }}", workflow)
+            self.assertNotIn("MANGO_CONFIG_ROOT: ${{ runner.temp }}", workflow)
+            self.assertIn(
+                'export MANGO_DATA_ROOT="${RUNNER_TEMP}/mango-public-data"',
+                workflow,
+            )
+            self.assertIn(
+                'export MANGO_CONFIG_ROOT="${RUNNER_TEMP}/mango-public-config"',
+                workflow,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
