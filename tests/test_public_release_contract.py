@@ -214,6 +214,38 @@ class PublicReleaseContractTests(unittest.TestCase):
                 workflow,
             )
 
+    def test_offline_ci_provisions_test_and_media_dependencies(self):
+        requirements_in = (ROOT / "requirements.in").read_text(encoding="utf-8")
+        requirements_lock = (ROOT / "requirements.lock").read_text(encoding="utf-8")
+        self.assertIn("pytest==9.1.1", requirements_in)
+        for dependency in (
+            "pytest==9.1.1",
+            "iniconfig==2.3.0",
+            "packaging==26.3",
+            "pluggy==1.6.0",
+            "Pygments==2.20.0",
+        ):
+            self.assertIn(dependency, requirements_lock)
+
+        for relative in (
+            ".github/workflows/ci.yml",
+            ".github/workflows/release-verify.yml",
+        ):
+            workflow = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn("sudo apt-get install -y ffmpeg", workflow)
+            self.assertLess(
+                workflow.index("sudo apt-get install -y ffmpeg"),
+                workflow.index("bash scripts/run_public_checks.sh"),
+            )
+
+    def test_public_check_runner_keeps_bytecode_out_of_the_source_tree(self):
+        runner = (ROOT / "scripts/run_public_checks.sh").read_text(encoding="utf-8")
+        self.assertIn('export PYTHONPYCACHEPREFIX="$work_dir/pycache"', runner)
+        self.assertLess(
+            runner.index('export PYTHONPYCACHEPREFIX="$work_dir/pycache"'),
+            runner.index('"$python_bin" -m compileall'),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

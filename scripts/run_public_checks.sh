@@ -30,6 +30,7 @@ export MANGO_OPENAI_API_KEY=""
 export MANGO_HEYGEN_API_KEY=""
 export MANGO_SAU_BIN=""
 export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPYCACHEPREFIX="$work_dir/pycache"
 
 if test -z "$artifact_dir"
 then
