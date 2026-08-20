@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -13,14 +14,16 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Union
+from urllib.parse import urlparse
 
-from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.background import BackgroundTask
 
 from .content_foundation import (
+    ASSETS_DIR,
     get_asset,
     kind_from_suffix,
     load_state,
@@ -259,10 +262,17 @@ def _extract_ip_memory_zip(archive: Path, destination: Path) -> None:
 
 
 LOGGER = logging.getLogger(__name__)
+_JOB_DIR_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+_UNSAFE_HTTP_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
+_LOOPBACK_ORIGINS = {"127.0.0.1", "localhost", "::1", "testserver"}
 
 
 @asynccontextmanager
 async def app_lifespan(_app: FastAPI):
+    LOGGER.info(
+        "This workbench has no authentication. Bind the host port to 127.0.0.1 only; "
+        "do not publish the container to 0.0.0.0 on the host."
+    )
     try:
         start_account_monitor()
         try:
@@ -279,6 +289,50 @@ app = FastAPI(
     title="Mango AI IP Video Workbench", version="1.6.1", lifespan=app_lifespan
 )
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+def _is_loopback_origin(origin: str) -> bool:
+    parsed = urlparse(origin)
+    if parsed.scheme not in {"http", "https"}:
+        return False
+    host = (parsed.hostname or "").lower()
+    return host in _LOOPBACK_ORIGINS
+
+
+@app.middleware("http")
+async def reject_cross_origin_writes(request: Request, call_next):
+    if request.method in _UNSAFE_HTTP_METHODS:
+        origin = request.headers.get("origin")
+        if origin and not _is_loopback_origin(origin):
+            return JSONResponse(
+                status_code=403,
+                content={
+                    "detail": {
+                        "code": "cross_origin_blocked",
+                        "message": "拒绝跨源写操作。本工作台仅接受本机回环来源。",
+                    }
+                },
+            )
+    return await call_next(request)
+
+
+def resolve_job_directory(job_id: str) -> Path:
+    if not _JOB_DIR_ID_RE.fullmatch(job_id or ""):
+        raise HTTPException(status_code=400, detail="任务 ID 无效")
+    job_dir = JOBS_DIR / job_id
+    if not job_dir.resolve().is_relative_to(JOBS_DIR.resolve()):
+        raise HTTPException(status_code=400, detail="任务 ID 无效")
+    return job_dir
+
+
+def resolve_contained_file(root: Path, candidate: Path) -> Path:
+    resolved_root = root.resolve()
+    path = Path(candidate).expanduser().resolve()
+    if not path.is_relative_to(resolved_root):
+        raise HTTPException(status_code=404, detail="文件不在允许的数据目录内")
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="文件不存在")
+    return path
 
 
 class ApprovalPayload(BaseModel):
@@ -300,11 +354,11 @@ class MetricsPayload(BaseModel):
 
 
 class AccountPayload(BaseModel):
-    account: str = "local-account"
+    account: str = Field(default="local-account", pattern=r"^[A-Za-z0-9_-]{1,48}$")
 
 
 class PlatformAccountEntry(BaseModel):
-    account: str = "local-account"
+    account: str = Field(default="local-account", pattern=r"^[A-Za-z0-9_-]{1,48}$")
     enabled: bool = False
     session_monitor_enabled: bool = False
     auto_recover: bool = False
@@ -2626,9 +2680,10 @@ def asset_file(asset_id: str) -> FileResponse:
     asset = get_asset(asset_id)
     if not asset:
         raise HTTPException(status_code=404, detail="素材不存在")
-    path = Path(asset["path"])
-    if not path.exists():
-        raise HTTPException(status_code=404, detail="素材文件已丢失")
+    try:
+        path = resolve_contained_file(ASSETS_DIR, Path(str(asset["path"])))
+    except HTTPException:
+        raise HTTPException(status_code=404, detail="素材文件已丢失") from None
     return FileResponse(path, filename=path.name)
 
 
@@ -2755,7 +2810,7 @@ async def create_job(
 
 @app.get("/api/jobs/{job_id}")
 def job(job_id: str) -> dict:
-    job_dir = JOBS_DIR / job_id
+    job_dir = resolve_job_directory(job_id)
     if not job_dir.exists():
         raise HTTPException(status_code=404, detail="任务不存在")
     payload: dict = {"job_id": job_id}
@@ -2811,7 +2866,7 @@ def job(job_id: str) -> dict:
 
 @app.post("/api/jobs/{job_id}/cover")
 def choose_job_cover(job_id: str, body: CoverSelectionPayload) -> dict:
-    job_dir = JOBS_DIR / job_id
+    job_dir = resolve_job_directory(job_id)
     if not job_dir.is_dir():
         raise HTTPException(status_code=404, detail="任务不存在")
     try:
@@ -2822,7 +2877,7 @@ def choose_job_cover(job_id: str, body: CoverSelectionPayload) -> dict:
 
 @app.post("/api/jobs/{job_id}/approvals")
 def approve(job_id: str, body: ApprovalPayload) -> dict:
-    job_dir = JOBS_DIR / job_id
+    job_dir = resolve_job_directory(job_id)
     if not job_dir.exists():
         raise HTTPException(status_code=404, detail="任务不存在")
     path = job_dir / "approvals.json"
@@ -3009,7 +3064,7 @@ def check_douyin(body: AccountPayload) -> dict:
 
 @app.post("/api/jobs/{job_id}/publish")
 def publish_job(job_id: str, background_tasks: BackgroundTasks, body: AccountPayload) -> dict:
-    job_dir = JOBS_DIR / job_id
+    job_dir = resolve_job_directory(job_id)
     if not job_dir.exists():
         raise HTTPException(status_code=404, detail="任务不存在")
     require_publishing()
@@ -3035,7 +3090,7 @@ def publish_job(job_id: str, background_tasks: BackgroundTasks, body: AccountPay
 def publish_job_multi(
     job_id: str, background_tasks: BackgroundTasks, body: MultiPublishPayload
 ) -> dict:
-    job_dir = JOBS_DIR / job_id
+    job_dir = resolve_job_directory(job_id)
     if not job_dir.exists():
         raise HTTPException(status_code=404, detail="任务不存在")
     require_publishing()
@@ -3130,7 +3185,7 @@ def publish_job_multi(
 
 @app.post("/api/jobs/{job_id}/metrics")
 def save_metrics(job_id: str, body: MetricsPayload) -> dict:
-    job_dir = JOBS_DIR / job_id
+    job_dir = resolve_job_directory(job_id)
     if not job_dir.exists():
         raise HTTPException(status_code=404, detail="任务不存在")
     payload: dict[str, Any] = body.model_dump()
@@ -3172,7 +3227,7 @@ def save_metrics(job_id: str, body: MetricsPayload) -> dict:
 def create_data_driven_next_video(
     source_job_id: str, body: NextVideoProductionPayload
 ) -> dict:
-    source_dir = JOBS_DIR / source_job_id
+    source_dir = resolve_job_directory(source_job_id)
     if not source_dir.exists():
         raise HTTPException(status_code=404, detail="源任务不存在")
     account = dict(load_state().get("account") or {})
@@ -3195,7 +3250,7 @@ def create_data_driven_next_video(
 
 @app.post("/api/jobs/{job_id}/metrics/collect")
 def collect_metrics(job_id: str, platform: str | None = None) -> dict:
-    job_dir = JOBS_DIR / job_id
+    job_dir = resolve_job_directory(job_id)
     if not job_dir.exists():
         raise HTTPException(status_code=404, detail="任务不存在")
     if platform is not None and platform not in {"douyin", "xiaohongshu", "tencent"}:
@@ -3251,7 +3306,6 @@ def job_file(job_id: str, filename: str) -> FileResponse:
     }
     if filename not in allowed:
         raise HTTPException(status_code=403, detail="文件不允许访问")
-    path = JOBS_DIR / job_id / filename
-    if not path.exists():
-        raise HTTPException(status_code=404, detail="文件不存在")
+    job_dir = resolve_job_directory(job_id)
+    path = resolve_contained_file(job_dir, job_dir / filename)
     return FileResponse(path)
